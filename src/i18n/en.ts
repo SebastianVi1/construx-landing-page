@@ -8,6 +8,11 @@ export const en = {
 		ogLocale: 'en_US',
 	},
 	skip: 'Skip to content',
+	notFound: {
+		title: 'Page not found',
+		text: 'The page you are looking for does not exist or has moved.',
+		home: 'Go to the home page',
+	},
 	nav: {
 		product: 'Product',
 		features: 'Features',
@@ -489,7 +494,7 @@ export const en = {
 		meta: {
 			title: 'AI assistant integration via MCP (coming soon) | Construx',
 			description:
-				'Coming soon: connect Claude, ChatGPT, Cursor or any MCP client to Construx to look up your sites, tasks and expenses with your own permissions. In design, not available yet.',
+				'Coming soon: connect Claude, ChatGPT or any MCP client to Construx to look up sites, tasks and expenses with your permissions. Not available yet.',
 		},
 		eyebrow: 'Coming soon',
 		status: 'In design. Not available yet.',

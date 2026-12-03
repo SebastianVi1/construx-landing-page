@@ -3,9 +3,11 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
+const site = 'https://construxmx.com';
+
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://construx.app',
+	site,
 	i18n: {
 		defaultLocale: 'es',
 		locales: ['es', 'en'],
@@ -14,6 +16,14 @@ export default defineConfig({
 	integrations: [
 		sitemap({
 			i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
+			// The guide's slugs differ per language, so the integration cannot pair them itself.
+			serialize(item) {
+				const guide = [
+					{ lang: 'es', url: `${site}/guia/` },
+					{ lang: 'en', url: `${site}/en/guide/` },
+				];
+				return guide.some((g) => g.url === item.url) ? { ...item, links: guide } : item;
+			},
 		}),
 	],
 	vite: {

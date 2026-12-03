@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/ui/Button.astro';
+import Logo from '../components/ui/Logo.astro';
+import { locales, localeHome, localeMeta, useTranslations } from '../i18n';
+
+// nginx serves this one file for every missing path, so it carries both languages.
+const title = `${locales.map((l) => useTranslations(l).notFound.title).join(' / ')} | Construx`;
+---
+
+<Layout title={title} noindex>
+	<main id="main" class="bg-blueprint-grid flex min-h-screen flex-col items-center justify-center gap-12 px-5 py-16 text-center">
+		<Logo />
+		{
+			locales.map((l, i) => {
+				const t = useTranslations(l).notFound;
+				const Heading = i === 0 ? 'h1' : 'h2';
+				return (
+					<section lang={localeMeta[l].hreflang}>
+						<Heading class="text-3xl font-bold">{t.title}</Heading>
+						<p class="mt-3 mb-5 text-paper-dim">{t.text}</p>
+						<Button href={localeHome(l)}>{t.home}</Button>
+					</section>
+				);
+			})
+		}
+	</main>
+</Layout>

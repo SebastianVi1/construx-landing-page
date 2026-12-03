@@ -2,14 +2,19 @@ import type { Dict } from './en';
 
 export const es: Dict = {
 	meta: {
-		title: 'Software para constructoras y control de obra | Construx',
+		title: 'Administración y control de obra para constructoras | Construx',
 		description:
-			'Software de control de obra para constructoras, contratistas e ingeniería civil: organiza obras, asigna cuadrillas, comparte planos y controla costos.',
+			'Software de administración de obras para constructoras y contratistas: controla tu obra, asigna cuadrillas, comparte planos y vigila presupuestos y gastos.',
 		ogImageAlt: 'Espacio de trabajo de Construx para la gestión de proyectos de construcción',
 		appDescription: 'Software de gestión de obras para constructoras, contratistas y empresas de ingeniería civil: obras, tareas, planos, cronogramas, precios de materiales y presupuestos.',
-		ogLocale: 'es_LA',
+		ogLocale: 'es_MX',
 	},
 	skip: 'Saltar al contenido',
+	notFound: {
+		title: 'Página no encontrada',
+		text: 'La página que buscas no existe o cambió de lugar.',
+		home: 'Ir al inicio',
+	},
 	nav: {
 		product: 'Producto',
 		features: 'Funciones',
@@ -499,7 +504,7 @@ export const es: Dict = {
 		meta: {
 			title: 'Integración con asistentes de IA mediante MCP (próximamente) | Construx',
 			description:
-				'Próximamente: conecta Claude, ChatGPT, Cursor o cualquier cliente MCP a Construx para consultar tus obras, tareas y gastos con tus propios permisos. En diseño, aún no disponible.',
+				'Próximamente: conecta Claude, ChatGPT u otro cliente MCP a Construx y consulta tus obras, tareas y gastos con tus permisos. Aún no disponible.',
 		},
 		eyebrow: 'Próximamente',
 		status: 'En diseño. Aún no está disponible.',
