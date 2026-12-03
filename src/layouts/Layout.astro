@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { locales, localeMeta, localeHome, defaultLocale, getLocale, useTranslations } from '../i18n';
 import { pageFromPath, pagePath } from '../i18n/paths';
+import { guideVideo } from '../data/guide';
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
@@ -26,6 +27,9 @@ const siteUrl = new URL('/', Astro.site).href;
 
 // Each page with an FAQ section publishes it as FAQPage structured data.
 const faqItems = page === 'home' ? t.faq.items : page === 'whatsapp' ? t.whatsappPage.faq.items : null;
+
+// The guide page embeds the promo video.
+const video = page === 'guide' ? guideVideo(locale) : null;
 
 const structuredData = {
 	'@context': 'https://schema.org',
@@ -55,6 +59,20 @@ const structuredData = {
 			inLanguage: localeMeta[locale].hreflang,
 			publisher: { '@id': `${siteUrl}#organization` },
 		},
+		...(video
+			? [
+					{
+						'@type': 'VideoObject',
+						name: t.guide.video.label,
+						description: t.guide.meta.description,
+						thumbnailUrl: new URL(video.poster, Astro.site).href,
+						contentUrl: new URL(video.src, Astro.site).href,
+						uploadDate: '2026-11-19T14:22:13-06:00',
+						duration: 'PT59S',
+						inLanguage: localeMeta[locale].hreflang,
+					},
+				]
+			: []),
 		...(faqItems
 			? [
 					{
