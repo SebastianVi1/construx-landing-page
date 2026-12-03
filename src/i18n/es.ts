@@ -499,7 +499,7 @@ export const es: Dict = {
 		meta: {
 			title: 'Integración con asistentes de IA mediante MCP (próximamente) | Construx',
 			description:
-				'Próximamente: conecta Claude, ChatGPT, Cursor o cualquier cliente MCP a Construx para consultar tus obras, tareas y gastos con tus propios permisos. En diseño, aún no disponible.',
+				'Próximamente: conecta Claude, ChatGPT u otro cliente MCP a Construx y consulta tus obras, tareas y gastos con tus permisos. Aún no disponible.',
 		},
 		eyebrow: 'Próximamente',
 		status: 'En diseño. Aún no está disponible.',
