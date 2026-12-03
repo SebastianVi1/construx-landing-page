@@ -77,7 +77,19 @@ const structuredData = {
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#060d1a" />
+		<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#060d1a" media="(prefers-color-scheme: dark)" />
+		<script is:inline>
+			// Apply a saved choice before first paint; with none, CSS follows the OS.
+			try {
+				const theme = localStorage.getItem('construx.theme');
+				if (theme === 'light' || theme === 'dark') {
+					document.documentElement.dataset.theme = theme;
+					for (const meta of document.querySelectorAll('meta[name="theme-color"]'))
+						meta.content = theme === 'light' ? '#f4f6fa' : '#060d1a';
+				}
+			} catch {}
+		</script>
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
@@ -117,7 +129,7 @@ const structuredData = {
 	<body>
 		<a
 			href="#main"
-			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-safety-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-ink-950"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-safety-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-on-brand"
 		>
 			{t.skip}
 		</a>

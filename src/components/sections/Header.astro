@@ -2,6 +2,7 @@
 import Logo from '../ui/Logo.astro';
 import Button from '../ui/Button.astro';
 import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
+import ThemeToggle from '../ui/ThemeToggle.astro';
 import { navLinks, ctaHref } from '../../data/site';
 import { getLocale, useTranslations } from '../../i18n';
 import { pageFromPath, sectionHref } from '../../i18n/paths';
@@ -18,7 +19,7 @@ const homeHref = sectionHref(locale, page, '#top');
 	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
 		<a href={homeHref} aria-label={t.header.home} class="shrink-0"><Logo /></a>
 
-		<nav aria-label={t.header.primaryNav} class="hidden items-center gap-6 lg:flex xl:gap-7">
+		<nav aria-label={t.header.primaryNav} class="hidden items-center gap-4 lg:flex xl:gap-7">
 			{
 				links.map((item) => (
 					<a
@@ -36,9 +37,10 @@ const homeHref = sectionHref(locale, page, '#top');
 			}
 		</nav>
 
-		<div class="flex items-center gap-3">
+		<div class="flex items-center gap-3 lg:max-xl:gap-2">
 			<LanguageSwitcher />
-			<Button href={ctaPrimary} class="!py-2 whitespace-nowrap max-sm:hidden">{t.cta.primary}</Button>
+			<ThemeToggle class="max-sm:hidden" />
+			<Button href={ctaPrimary} class="!py-2 whitespace-nowrap max-sm:hidden lg:max-xl:!px-4">{t.cta.primary}</Button>
 			<button
 				id="menu-toggle"
 				type="button"
@@ -67,7 +69,8 @@ const homeHref = sectionHref(locale, page, '#top');
 					</li>
 				))
 			}
-			<li class="py-3">
+			<li class="flex items-center gap-3 py-3">
+				<ThemeToggle class="sm:hidden" />
 				<Button href={ctaPrimary} class="w-full">{t.cta.primary}</Button>
 			</li>
 		</ul>
