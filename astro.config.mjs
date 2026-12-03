@@ -3,9 +3,11 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
+const site = 'https://construxmx.com';
+
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://construx.app',
+	site,
 	i18n: {
 		defaultLocale: 'es',
 		locales: ['es', 'en'],
