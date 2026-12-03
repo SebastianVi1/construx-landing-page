@@ -12,9 +12,11 @@ interface Props {
 	ogImage?: string;
 	title?: string;
 	description?: string;
+	/** For error pages: keeps them out of the index, with no canonical or alternates. */
+	noindex?: boolean;
 }
 
-const { ogImage = '/og-image.png', title = t.meta.title, description = t.meta.description } = Astro.props;
+const { ogImage = '/og-image.png', title = t.meta.title, description = t.meta.description, noindex = false } = Astro.props;
 const { ogLocale } = t.meta;
 
 const canonical = new URL(pagePath(locale, page), Astro.site);
@@ -93,13 +95,18 @@ const structuredData = {
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonical} />
+		{noindex && <meta name="robots" content="noindex" />}
 		{
-			locales.map((l) => (
-				<link rel="alternate" hreflang={localeMeta[l].hreflang} href={new URL(pagePath(l, page), Astro.site)} />
-			))
+			!noindex && (
+				<>
+					<link rel="canonical" href={canonical} />
+					{locales.map((l) => (
+						<link rel="alternate" hreflang={localeMeta[l].hreflang} href={new URL(pagePath(l, page), Astro.site)} />
+					))}
+					<link rel="alternate" hreflang="x-default" href={new URL(pagePath(defaultLocale, page), Astro.site)} />
+				</>
+			)
 		}
-		<link rel="alternate" hreflang="x-default" href={new URL(pagePath(defaultLocale, page), Astro.site)} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
 		<link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />

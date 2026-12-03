@@ -10,6 +10,11 @@ export const es: Dict = {
 		ogLocale: 'es_MX',
 	},
 	skip: 'Saltar al contenido',
+	notFound: {
+		title: 'Página no encontrada',
+		text: 'La página que buscas no existe o cambió de lugar.',
+		home: 'Ir al inicio',
+	},
 	nav: {
 		product: 'Producto',
 		features: 'Funciones',
