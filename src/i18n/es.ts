@@ -2,12 +2,12 @@ import type { Dict } from './en';
 
 export const es: Dict = {
 	meta: {
-		title: 'Software para constructoras y control de obra | Construx',
+		title: 'Administración y control de obra para constructoras | Construx',
 		description:
-			'Software de control de obra para constructoras, contratistas e ingeniería civil: organiza obras, asigna cuadrillas, comparte planos y controla costos.',
+			'Software de administración de obras para constructoras y contratistas: controla tu obra, asigna cuadrillas, comparte planos y vigila presupuestos y gastos.',
 		ogImageAlt: 'Espacio de trabajo de Construx para la gestión de proyectos de construcción',
 		appDescription: 'Software de gestión de obras para constructoras, contratistas y empresas de ingeniería civil: obras, tareas, planos, cronogramas, precios de materiales y presupuestos.',
-		ogLocale: 'es_LA',
+		ogLocale: 'es_MX',
 	},
 	skip: 'Saltar al contenido',
 	nav: {
