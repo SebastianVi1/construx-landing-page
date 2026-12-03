@@ -1,5 +1,6 @@
 ---
-import lockup from '../../assets/logo/a-brace/lockup-horizontal-on-dark.svg';
+import lockupLight from '../../assets/logo/a-brace/lockup-horizontal.svg';
+import lockupDark from '../../assets/logo/a-brace/lockup-horizontal-on-dark.svg';
 
 interface Props {
 	class?: string;
@@ -7,4 +8,5 @@ interface Props {
 const { class: className = '' } = Astro.props;
 ---
 
-<img src={lockup.src} alt="Construx" width="152" height="32" class:list={['block h-8 w-auto', className]} />
+<img src={lockupLight.src} alt="Construx" width="152" height="32" class:list={['only-light block h-8 w-auto', className]} />
+<img src={lockupDark.src} alt="Construx" width="152" height="32" class:list={['only-dark block h-8 w-auto', className]} />

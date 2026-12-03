@@ -29,6 +29,8 @@ export const es: Dict = {
 		openMenu: 'Abrir menú',
 		closeMenu: 'Cerrar menú',
 		language: 'Idioma',
+		toLight: 'Cambiar a tema claro',
+		toDark: 'Cambiar a tema oscuro',
 	},
 	hero: {
 		eyebrow: 'Software para constructoras e ingeniería civil',

@@ -27,6 +27,8 @@ export const en = {
 		openMenu: 'Open menu',
 		closeMenu: 'Close menu',
 		language: 'Language',
+		toLight: 'Switch to light theme',
+		toDark: 'Switch to dark theme',
 	},
 	hero: {
 		eyebrow: 'Software for contractors and civil engineering',
