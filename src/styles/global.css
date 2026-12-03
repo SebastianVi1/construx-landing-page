@@ -3,21 +3,28 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 
-@theme {
-	--color-ink-950: #060d1a;
-	--color-ink-900: #0a1628;
-	--color-ink-800: #102039;
-	--color-ink-700: #1a2f52;
-	--color-ink-600: #2a4373;
-	--color-blueprint-400: #6fa8ff;
-	--color-blueprint-300: #9cc2ff;
-	--color-paper: #f3f6fb;
-	--color-paper-dim: #c4cfe0;
+/*
+ * Each colour is declared once as light-dark(light, dark); `color-scheme` (OS preference or data-theme) picks the side.
+ * The names describe the dark theme: ink-950..600 are the ground and surface steps, paper is the text colour.
+ */
+@theme static {
+	--color-ink-950: light-dark(#f4f6fa, #060d1a);
+	--color-ink-900: light-dark(#ffffff, #0a1628);
+	--color-ink-800: light-dark(#e9eef6, #102039);
+	--color-ink-700: light-dark(#dde4f0, #1a2f52);
+	--color-ink-600: light-dark(#c3cde0, #2a4373);
+	--color-blueprint-400: light-dark(#2257c9, #6fa8ff);
+	--color-blueprint-300: light-dark(#1b47a6, #9cc2ff);
+	--color-paper: light-dark(#0a1628, #f3f6fb);
+	--color-paper-dim: light-dark(#46546c, #c4cfe0);
 	--color-safety-500: #ff7a1a;
-	--color-safety-400: #ff9446;
-	--color-safety-600: #e5640a;
-	--color-ok: #3ddc97;
-	--color-danger: #ff6b6b;
+	/* Orange as text, borders and focus ring: darkened on light for contrast. */
+	--color-safety-400: light-dark(#b0470a, #ff9446);
+	--color-brand-hover: #ff9446;
+	--color-on-brand: #060d1a;
+	--color-ok: light-dark(#187048, #3ddc97);
+	--color-danger: light-dark(#b83232, #ff6b6b);
+	--color-shadow: light-dark(rgb(10 22 40 / 0.12), rgb(0 0 0 / 0.4));
 
 	--font-display: 'Space Grotesk Variable', system-ui, sans-serif;
 	--font-sans: 'Inter Variable', system-ui, sans-serif;
@@ -25,6 +32,17 @@
 }
 
 @layer base {
+	/* [data-theme] also works on a subtree: the guide video stays dark on the light page. */
+	:root {
+		color-scheme: light dark;
+	}
+	[data-theme='light'] {
+		color-scheme: light;
+	}
+	[data-theme='dark'] {
+		color-scheme: dark;
+	}
+
 	html {
 		scroll-behavior: smooth;
 		scroll-padding-top: 5rem;
@@ -75,11 +93,11 @@
 		border-radius: inherit;
 		opacity: 0;
 		transition: opacity 0.35s;
-		background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(111 168 255 / 0.14), transparent 60%);
+		background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-blueprint-400) 14%, transparent), transparent 60%);
 		pointer-events: none;
 	}
 	.spotlight:hover {
-		border-color: rgb(111 168 255 / 0.45);
+		border-color: color-mix(in srgb, var(--color-blueprint-400) 45%, transparent);
 	}
 	.spotlight:hover::before {
 		opacity: 1;
@@ -116,7 +134,7 @@
 	/* Hero dimension lines: drawn by animations.ts, final state is the CSS default. */
 	.dim {
 		position: absolute;
-		color: rgb(111 168 255 / 0.6);
+		color: color-mix(in srgb, var(--color-blueprint-400) 60%, transparent);
 		pointer-events: none;
 	}
 	.dim-line,
@@ -202,7 +220,7 @@
 	.survey-y {
 		position: absolute;
 		display: block;
-		background: rgb(255 148 70 / 0.22);
+		background: color-mix(in srgb, var(--color-safety-400) 22%, transparent);
 	}
 	.survey-x {
 		inset: 0 auto 0 0;
@@ -231,7 +249,7 @@
 			transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 	.btn-primary:hover {
-		box-shadow: 0 8px 28px -6px rgb(255 122 26 / 0.55);
+		box-shadow: 0 8px 28px -6px color-mix(in srgb, var(--color-safety-500) 55%, transparent);
 		transform: translateY(-1px);
 	}
 	.btn-primary:active,
@@ -275,16 +293,40 @@
 	}
 
 	header[data-scrolled='true'] {
-		background: rgb(6 13 26 / 0.92);
-		border-color: rgb(111 168 255 / 0.22);
+		background: color-mix(in srgb, var(--color-ink-950) 92%, transparent);
+		border-color: color-mix(in srgb, var(--color-blueprint-400) 22%, transparent);
+	}
+
+	/* Paper needs a soft lift where the dark theme relies on tone alone. Transparent in dark. */
+	.spotlight {
+		box-shadow: 0 10px 30px -18px light-dark(rgb(10 22 40 / 0.28), transparent);
+	}
+
+	/* Logo and theme-toggle icon: show the variant that matches the active theme. */
+	.only-dark {
+		display: none !important;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme='light']) .only-dark {
+			display: block !important;
+		}
+		:root:not([data-theme='light']) .only-light {
+			display: none !important;
+		}
+	}
+	:root[data-theme='dark'] .only-dark {
+		display: block !important;
+	}
+	:root[data-theme='dark'] .only-light {
+		display: none !important;
 	}
 }
 
 @layer utilities {
 	.bg-blueprint-grid {
 		background-image:
-			linear-gradient(to right, rgb(111 168 255 / 0.07) 1px, transparent 1px),
-			linear-gradient(to bottom, rgb(111 168 255 / 0.07) 1px, transparent 1px);
+			linear-gradient(to right, color-mix(in srgb, var(--color-blueprint-400) 7%, transparent) 1px, transparent 1px),
+			linear-gradient(to bottom, color-mix(in srgb, var(--color-blueprint-400) 7%, transparent) 1px, transparent 1px);
 		background-size: 48px 48px;
 	}
 }
