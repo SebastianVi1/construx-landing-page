@@ -3,7 +3,7 @@ import Logo from '../ui/Logo.astro';
 import Button from '../ui/Button.astro';
 import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
 import ThemeToggle from '../ui/ThemeToggle.astro';
-import { navLinks, ctaHref } from '../../data/site';
+import { navLinks, ctaHref, loginHref } from '../../data/site';
 import { getLocale, useTranslations } from '../../i18n';
 import { pageFromPath, sectionHref } from '../../i18n/paths';
 
@@ -36,6 +36,13 @@ const homeHref = sectionHref(locale, page, '#top');
 		<div class="flex items-center gap-3">
 			<LanguageSwitcher />
 			<ThemeToggle class="max-sm:hidden" />
+			{
+				loginHref && (
+					<Button href={loginHref} variant="secondary" class="!py-2 whitespace-nowrap max-sm:hidden">
+						{t.cta.login}
+					</Button>
+				)
+			}
 			<Button href={ctaPrimary} class="!py-2 whitespace-nowrap max-sm:hidden">{t.cta.primary}</Button>
 			<button
 				id="menu-toggle"
@@ -69,6 +76,15 @@ const homeHref = sectionHref(locale, page, '#top');
 				<ThemeToggle class="sm:hidden" />
 				<Button href={ctaPrimary} class="w-full">{t.cta.primary}</Button>
 			</li>
+			{
+				loginHref && (
+					<li class="pb-3">
+						<Button href={loginHref} variant="secondary" class="w-full">
+							{t.cta.login}
+						</Button>
+					</li>
+				)
+			}
 		</ul>
 	</nav>
 </header>
