@@ -20,6 +20,22 @@ export const navItems = [
 	{ key: 'contact', href: '#contact' },
 ] as const;
 
+/**
+ * Login page of the dashboard, built from `PUBLIC_DASHBOARD_URL` (the dashboard's public origin).
+ * Null when unset or invalid, which hides the login buttons.
+ */
+export function getLoginUrl(value: string = import.meta.env.PUBLIC_DASHBOARD_URL ?? ''): string | null {
+	try {
+		const url = new URL(value.trim());
+		if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+		return `${url.origin}/login`;
+	} catch {
+		return null;
+	}
+}
+
+export const loginHref = getLoginUrl();
+
 export const ctaHref = { primary: '#contact', secondary: '#features' };
 
 type NavKey = (typeof navItems)[number]['key'] | 'whatsapp' | 'guide' | 'mcp';

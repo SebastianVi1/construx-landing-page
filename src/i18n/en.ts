@@ -24,7 +24,7 @@ export const en = {
 		contact: 'Contact',
 		faq: 'FAQ',
 	},
-	cta: { primary: 'Request access', secondary: 'Explore Features' },
+	cta: { primary: 'Request access', secondary: 'Explore Features', login: 'Log in' },
 	header: {
 		home: 'Construx home',
 		primaryNav: 'Primary',

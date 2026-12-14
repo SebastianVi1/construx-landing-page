@@ -13,6 +13,9 @@ CMD ["bunx", "astro", "dev", "--host", "0.0.0.0", "--force"]
 
 # Build stage: render the static site
 FROM deps AS build
+# Public dashboard origin, baked in at build time (the login buttons link to it)
+ARG PUBLIC_DASHBOARD_URL=
+ENV PUBLIC_DASHBOARD_URL=$PUBLIC_DASHBOARD_URL
 COPY . .
 RUN bun run build
 

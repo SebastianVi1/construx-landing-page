@@ -26,7 +26,7 @@ export const es: Dict = {
 		contact: 'Contacto',
 		faq: 'FAQ',
 	},
-	cta: { primary: 'Solicitar acceso', secondary: 'Explorar funciones' },
+	cta: { primary: 'Solicitar acceso', secondary: 'Explorar funciones', login: 'Iniciar sesión' },
 	header: {
 		home: 'Inicio de Construx',
 		primaryNav: 'Principal',
