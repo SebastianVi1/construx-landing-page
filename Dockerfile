@@ -9,7 +9,9 @@ RUN bun install --frozen-lockfile
 # Dev stage: Astro dev server with hot reload; compose bind-mounts the source
 FROM deps AS dev
 EXPOSE 4321
-CMD ["bunx", "astro", "dev", "--host", "0.0.0.0", "--force"]
+# Astro records the running dev server in .astro/dev.json (a bind mount). After a crash or `down` it names a
+# PID that a new container reuses, and --force then kills that process, so Bun dies at once (exit 133).
+CMD ["sh", "-c", "rm -f .astro/dev.json && exec bunx astro dev --host 0.0.0.0 --force"]
 
 # Build stage: render the static site
 FROM deps AS build
